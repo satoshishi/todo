@@ -1,0 +1,104 @@
+/* ===== RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: 16px; /* iOS auto-zoom 防止 */
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  /* Brand */
+  --color-primary:        #6c5ce7;
+  --color-primary-dark:   #4834d4;
+  --color-primary-light:  #a29bfe;
+
+  /* Column accent */
+  --color-todo:           #74b9ff;
+  --color-ongoing:        #fdcb6e;
+  --color-done:           #00b894;
+
+  /* Priority */
+  --color-priority-high:  #e74c3c;
+  --color-priority-mid:   #e67e22;
+  --color-priority-low:   #27ae60;
+
+  /* Backgrounds */
+  --color-bg:             #f0f2f5;
+  --color-bg-card:        #ffffff;
+  --color-bg-column:      #e4e7ee;
+  --color-border:         #dde1e7;
+  --color-overlay:        rgba(0, 0, 0, 0.45);
+
+  /* Text */
+  --color-text-primary:   #2c3e50;
+  --color-text-secondary: #7f8c8d;
+  --color-text-muted:     #b2bec3;
+  --color-text-inverse:   #ffffff;
+
+  /* Status */
+  --color-danger:         #e74c3c;
+  --color-danger-dark:    #c0392b;
+  --color-success:        #00b894;
+  --color-warning:        #fdcb6e;
+
+  /* Spacing */
+  --spacing-xs:  4px;
+  --spacing-sm:  8px;
+  --spacing-md:  16px;
+  --spacing-lg:  24px;
+  --spacing-xl:  32px;
+
+  /* Border radius */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:   0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-lg:   0 8px 32px rgba(0, 0, 0, 0.18);
+
+  /* Header */
+  --header-height: 56px;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.35s ease;
+}
+
+/* ===== UTILITIES ===== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

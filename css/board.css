@@ -1,0 +1,184 @@
+/* ===== KANBAN BOARD ===== */
+.kanban-board {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+  height: 100%;
+  scrollbar-width: none;
+}
+
+.kanban-board::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== KANBAN COLUMN ===== */
+.kanban-column {
+  flex: 0 0 calc(100vw - 48px);
+  max-width: 340px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-column);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== COLUMN HEADER ===== */
+.column-header {
+  flex-shrink: 0;
+  padding: 12px var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.column-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.column-header__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.column-header__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.3px;
+}
+
+.column-header__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* ===== COLUMN BODY ===== */
+.column-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.column-body::-webkit-scrollbar {
+  width: 3px;
+}
+
+.column-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.column-body::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+/* Empty state */
+.column-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  gap: var(--spacing-sm);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.column-empty__icon {
+  font-size: 32px;
+}
+
+.column-empty__text {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ===== ADD BUTTON ===== */
+.column-add-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin: var(--spacing-sm);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.column-add-btn:active {
+  background: rgba(108, 92, 231, 0.06);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.column-add-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ===== SCROLL INDICATOR DOTS ===== */
+.board-dots {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0 12px;
+}
+
+.board-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.board-dot--active {
+  background: var(--color-primary);
+  transform: scale(1.4);
+}
+
+/* ===== COLOR ACCENTS PER STATUS ===== */
+.kanban-column--todo    .column-header__dot { background: var(--color-todo); }
+.kanban-column--ongoing .column-header__dot { background: var(--color-ongoing); }
+.kanban-column--done    .column-header__dot { background: var(--color-done); }
