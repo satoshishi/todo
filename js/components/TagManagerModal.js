@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 
-const { ref } = Vue;
+const { ref } = window.Vue;
 
 export default {
   name: 'TagManagerModal',

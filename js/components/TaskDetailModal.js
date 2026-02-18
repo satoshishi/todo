@@ -1,6 +1,6 @@
 import { priorityColor, nextStatus, prevStatus, STATUS_LABELS } from '../utils.js';
 
-const { ref, computed, watch } = Vue;
+const { ref, computed } = window.Vue;
 
 export default {
   name: 'TaskDetailModal',
@@ -13,13 +13,8 @@ export default {
   emits: ['close', 'update', 'delete'],
 
   setup(props, { emit }) {
-    // deep copy で編集用ローカル状態を持つ
+    // deep copy で編集用ローカル状態を持つ（開いた時点の値で初期化）
     const editing = ref(JSON.parse(JSON.stringify(props.task)));
-
-    // task prop が変わったら再同期（BoardScreen側で更新された場合）
-    watch(() => props.task, (newTask) => {
-      editing.value = JSON.parse(JSON.stringify(newTask));
-    });
 
     // 変更のたびに save
     function save() {
@@ -178,12 +173,8 @@ export default {
         <div class="detail-section">
           <div class="lock-toggle-row">
             <span class="lock-toggle-label">
-              <svg viewBox="0 0 24 24">
-                <rect v-if="editing.locked" x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path v-if="editing.locked" d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                <rect v-else x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path v-else d="M7 11V7a5 5 0 0 1 9.9-1"/>
-              </svg>
+              <svg v-if="editing.locked" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg v-else viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
               {{ editing.locked ? 'ロック中（削除・自動削除を防護）' : 'ロック解除' }}
             </span>
             <label class="toggle-switch">
@@ -203,10 +194,8 @@ export default {
           :style="editing.locked ? 'opacity:0.35;pointer-events:none' : ''"
           @click="onDeleteTap"
         >
-          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-            <polyline v-if="!confirmDelete" points="3 6 5 6 21 6"/><path v-if="!confirmDelete" d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path v-if="!confirmDelete" d="M10 11v6"/><path v-if="!confirmDelete" d="M14 11v6"/><path v-if="!confirmDelete" d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-            <polyline v-if="confirmDelete" points="20 6 9 17 4 12"/>
-          </svg>
+          <svg v-if="!confirmDelete" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <svg v-else viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg>
           {{ confirmDelete ? '本当に削除？' : '削除' }}
         </button>
         <button class="btn btn-primary" @click="$emit('close')">閉じる</button>

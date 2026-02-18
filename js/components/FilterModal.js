@@ -1,4 +1,4 @@
-const { ref } = Vue;
+const { ref } = window.Vue;
 
 export default {
   name: 'FilterModal',

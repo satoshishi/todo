@@ -6,7 +6,7 @@ import AddTaskModal from './AddTaskModal.js';
 import FilterModal from './FilterModal.js';
 import TagManagerModal from './TagManagerModal.js';
 
-const { ref, computed, onMounted, onUnmounted } = Vue;
+const { ref, computed, onMounted, onUnmounted } = window.Vue;
 
 export default {
   name: 'BoardScreen',
@@ -89,10 +89,6 @@ export default {
     function onTaskUpdate(id, patch) {
       store.updateTask(id, patch);
       tasks.value = store.getTasks();
-      // selectedTask を最新に更新
-      if (selectedTask.value && selectedTask.value.id === id) {
-        selectedTask.value = tasks.value.find(t => t.id === id) || null;
-      }
     }
 
     function onTaskDelete(id) {
@@ -192,70 +188,50 @@ export default {
 
       <!-- Task Detail Modal -->
       <Teleport to="body">
-        <Transition name="fade">
-          <div v-if="selectedTask" class="modal-overlay" @click.self="selectedTask = null">
-            <Transition name="slide-up">
-              <TaskDetailModal
-                v-if="selectedTask"
-                :task="selectedTask"
-                :tags="tags"
-                @close="selectedTask = null"
-                @update="onTaskUpdate"
-                @delete="onTaskDelete"
-              />
-            </Transition>
-          </div>
-        </Transition>
+        <div v-if="selectedTask" class="modal-overlay" @click.self="selectedTask = null">
+          <TaskDetailModal
+            :task="selectedTask"
+            :tags="tags"
+            @close="selectedTask = null"
+            @update="onTaskUpdate"
+            @delete="onTaskDelete"
+          />
+        </div>
       </Teleport>
 
       <!-- Add Task Modal -->
       <Teleport to="body">
-        <Transition name="fade">
-          <div v-if="addingForStatus" class="modal-overlay" @click.self="addingForStatus = null">
-            <Transition name="slide-up">
-              <AddTaskModal
-                v-if="addingForStatus"
-                :initial-status="addingForStatus"
-                :tags="tags"
-                @close="addingForStatus = null"
-                @add="onTaskAdd"
-              />
-            </Transition>
-          </div>
-        </Transition>
+        <div v-if="addingForStatus" class="modal-overlay" @click.self="addingForStatus = null">
+          <AddTaskModal
+            :initial-status="addingForStatus"
+            :tags="tags"
+            @close="addingForStatus = null"
+            @add="onTaskAdd"
+          />
+        </div>
       </Teleport>
 
       <!-- Filter Modal -->
       <Teleport to="body">
-        <Transition name="fade">
-          <div v-if="showFilter" class="modal-overlay" @click.self="showFilter = false">
-            <Transition name="slide-up">
-              <FilterModal
-                v-if="showFilter"
-                :filter="filterState"
-                :tags="tags"
-                @close="showFilter = false"
-                @apply="onFilterApply"
-              />
-            </Transition>
-          </div>
-        </Transition>
+        <div v-if="showFilter" class="modal-overlay" @click.self="showFilter = false">
+          <FilterModal
+            :filter="filterState"
+            :tags="tags"
+            @close="showFilter = false"
+            @apply="onFilterApply"
+          />
+        </div>
       </Teleport>
 
       <!-- Tag Manager Modal -->
       <Teleport to="body">
-        <Transition name="fade">
-          <div v-if="showTagManager" class="modal-overlay" @click.self="showTagManager = false">
-            <Transition name="slide-up">
-              <TagManagerModal
-                v-if="showTagManager"
-                :tags="tags"
-                @close="showTagManager = false"
-                @changed="onTagsChanged"
-              />
-            </Transition>
-          </div>
-        </Transition>
+        <div v-if="showTagManager" class="modal-overlay" @click.self="showTagManager = false">
+          <TagManagerModal
+            :tags="tags"
+            @close="showTagManager = false"
+            @changed="onTagsChanged"
+          />
+        </div>
       </Teleport>
     </div>
   `,

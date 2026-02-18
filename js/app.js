@@ -1,6 +1,6 @@
 import BoardScreen from './components/BoardScreen.js';
 
-const { createApp } = Vue;
+const { createApp } = window.Vue;
 
 const App = {
   name: 'App',

@@ -1,6 +1,6 @@
 import { generateId, priorityColor } from '../utils.js';
 
-const { ref, computed } = Vue;
+const { ref, computed } = window.Vue;
 
 export default {
   name: 'AddTaskModal',

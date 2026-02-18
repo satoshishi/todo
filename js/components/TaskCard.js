@@ -1,6 +1,6 @@
 import { priorityColor, nextStatus, formatDueDate, isOverdue } from '../utils.js';
 
-const { ref } = Vue;
+const { ref } = window.Vue;
 
 export default {
   name: 'TaskCard',
@@ -56,14 +56,6 @@ export default {
     overdue() {
       return isOverdue(this.task.dueAt);
     },
-    statusIcon() {
-      if (this.task.status === 'done') {
-        // done → todo（巻き戻し）
-        return `<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/>`;
-      }
-      // todo → ongoing, ongoing → done（進める）
-      return `<polyline points="9 18 15 12 9 6"/>`;
-    },
   },
 
   template: `
@@ -109,7 +101,8 @@ export default {
 
         <!-- Status advance button -->
         <button class="card-action-btn card-action-btn--status" @click="onStatusTap" title="ステータス変更">
-          <svg viewBox="0 0 24 24" v-html="statusIcon"></svg>
+          <svg v-if="task.status === 'done'" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          <svg v-else viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
     </div>
